@@ -30,7 +30,309 @@ tags:
     description: Reportes del periodo para la coordinación de titulación
 security:
   - bearerAuth: []
-paths: {}
+paths:
+  /solicitudes:
+    post:
+      tags: [Solicitudes]
+      operationId: crearSolicitud
+      summary: Registrar una solicitud de pre-sustentación (HU-01)
+      description: |
+        Rol: estudiante. El estudiante se toma del JWT (`sub`), no del cuerpo. La solicitud nace en
+        estado `REGISTRADA` y se publica el evento `EstadoCambiado`.
+        Si se repite la petición con la misma `Idempotency-Key`, no se crea otra solicitud: se
+        devuelve la que ya existe con 200.
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SolicitudNueva'
+            example:
+              periodo: SPA-2026-2027
+              tituloTrabajo: Sistema web para el control de inventario del laboratorio de suelos de la UTEQ
+              carrera: Software
+      responses:
+        '201':
+          description: Solicitud creada.
+          headers:
+            Location:
+              description: URL de la solicitud creada.
+              schema:
+                type: string
+                format: uri-reference
+              example: /api/v1/solicitudes/3f6c2a8e-91d4-4b7a-a2c5-0e8d1f4b7c61
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Solicitud'
+              example:
+                id: 3f6c2a8e-91d4-4b7a-a2c5-0e8d1f4b7c61
+                periodo: SPA-2026-2027
+                tituloTrabajo: Sistema web para el control de inventario del laboratorio de suelos de la UTEQ
+                carrera: Software
+                estudiante:
+                  id: 8b1e4d2a-5c7f-4e3b-9a60-2d4f8c1e7b95
+                  nombre: Andrea Paola Vera Macías
+                  correo: avera@uteq.edu.ec
+                estado: REGISTRADA
+                tutor: null
+                documentosEntregados: 0
+                fechaPredefensa: null
+                creadaEn: '2026-11-30T09:15:42-05:00'
+                actualizadaEn: '2026-11-30T09:15:42-05:00'
+        '200':
+          description: La petición se repitió con la misma `Idempotency-Key`; se devuelve la solicitud que ya existía.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Solicitud'
+              example:
+                id: 3f6c2a8e-91d4-4b7a-a2c5-0e8d1f4b7c61
+                periodo: SPA-2026-2027
+                tituloTrabajo: Sistema web para el control de inventario del laboratorio de suelos de la UTEQ
+                carrera: Software
+                estudiante:
+                  id: 8b1e4d2a-5c7f-4e3b-9a60-2d4f8c1e7b95
+                  nombre: Andrea Paola Vera Macías
+                  correo: avera@uteq.edu.ec
+                estado: REGISTRADA
+                tutor: null
+                documentosEntregados: 0
+                fechaPredefensa: null
+                creadaEn: '2026-11-30T09:15:42-05:00'
+                actualizadaEn: '2026-11-30T09:15:42-05:00'
+        '400':
+          $ref: '#/components/responses/SolicitudIncorrecta'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          description: El usuario autenticado no tiene permiso para registrar una solicitud.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+              example:
+                type: https://presustentaciones.uteq.edu.ec/problemas/sin-permiso
+                title: Sin permiso
+                status: 403
+                detail: Esta operación requiere el rol de estudiante.
+                instance: /api/v1/solicitudes
+        '404':
+          description: No existe el periodo académico indicado.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+              example:
+                type: https://presustentaciones.uteq.edu.ec/problemas/periodo-no-encontrado
+                title: Periodo no encontrado
+                status: 404
+                detail: No existe el periodo SPA-2031-2032.
+                instance: /api/v1/solicitudes
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+    get:
+      tags: [Solicitudes]
+      operationId: listarSolicitudes
+      summary: Listar solicitudes con filtros y paginación (HU-05, HU-04)
+      description: |
+        Rol: coordinador de titulación (ve todas) o estudiante (solo ve las suyas; el filtro por
+        estudiante lo aplica el servicio con el `sub` del JWT). Se filtra por periodo y estado.
+      parameters:
+        - $ref: '#/components/parameters/Periodo'
+        - $ref: '#/components/parameters/Estado'
+        - $ref: '#/components/parameters/Pagina'
+        - $ref: '#/components/parameters/Tamano'
+      responses:
+        '200':
+          description: Página de solicitudes.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginaSolicitudes'
+              example:
+                contenido:
+                  - id: 3f6c2a8e-91d4-4b7a-a2c5-0e8d1f4b7c61
+                    periodo: SPA-2026-2027
+                    tituloTrabajo: Sistema web para el control de inventario del laboratorio de suelos de la UTEQ
+                    carrera: Software
+                    estudiante:
+                      id: 8b1e4d2a-5c7f-4e3b-9a60-2d4f8c1e7b95
+                      nombre: Andrea Paola Vera Macías
+                      correo: avera@uteq.edu.ec
+                    estado: INFORME_ENTREGADO
+                    tutor: Ing. Carlos Alberto Mora Zambrano, M.Sc.
+                    documentosEntregados: 1
+                    fechaPredefensa: null
+                    creadaEn: '2026-11-30T09:15:42-05:00'
+                    actualizadaEn: '2026-12-01T16:40:03-05:00'
+                pagina:
+                  numero: 0
+                  tamano: 10
+                  totalElementos: 1
+                  totalPaginas: 1
+        '400':
+          description: Los parámetros de filtrado o paginación no son válidos.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+              example:
+                type: https://presustentaciones.uteq.edu.ec/problemas/datos-invalidos
+                title: Datos inválidos
+                status: 400
+                detail: El parámetro tamano debe estar entre 1 y 50.
+                instance: /api/v1/solicitudes
+                errores:
+                  - campo: tamano
+                    mensaje: debe estar entre 1 y 50
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '404':
+          description: No existe el periodo académico utilizado como filtro.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+              example:
+                type: https://presustentaciones.uteq.edu.ec/problemas/periodo-no-encontrado
+                title: Periodo no encontrado
+                status: 404
+                detail: No existe el periodo SPA-2031-2032.
+                instance: /api/v1/solicitudes
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+  /solicitudes/{idSolicitud}:
+    get:
+      tags: [Solicitudes]
+      operationId: obtenerSolicitud
+      summary: Consultar una solicitud y su estado (HU-04)
+      description: |
+        Rol: estudiante (solo la suya), coordinador o miembro del tribunal asignado. Si la solicitud
+        es de otro estudiante, se responde 404 y no 403, para no revelar que existe.
+      parameters:
+        - $ref: '#/components/parameters/IdSolicitud'
+      responses:
+        '200':
+          description: Solicitud encontrada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Solicitud'
+              example:
+                id: 3f6c2a8e-91d4-4b7a-a2c5-0e8d1f4b7c61
+                periodo: SPA-2026-2027
+                tituloTrabajo: Sistema web para el control de inventario del laboratorio de suelos de la UTEQ
+                carrera: Software
+                estudiante:
+                  id: 8b1e4d2a-5c7f-4e3b-9a60-2d4f8c1e7b95
+                  nombre: Andrea Paola Vera Macías
+                  correo: avera@uteq.edu.ec
+                estado: LISTA_PARA_PREDEFENSA
+                tutor: Ing. Carlos Alberto Mora Zambrano, M.Sc.
+                documentosEntregados: 1
+                fechaPredefensa: '2026-12-14'
+                creadaEn: '2026-11-30T09:15:42-05:00'
+                actualizadaEn: '2026-12-03T11:02:18-05:00'
+        '400':
+          description: El identificador de la solicitud no tiene un formato válido.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+              example:
+                type: https://presustentaciones.uteq.edu.ec/problemas/datos-invalidos
+                title: Datos inválidos
+                status: 400
+                detail: El identificador de la solicitud debe tener formato UUID.
+                instance: /api/v1/solicitudes/123
+                errores:
+                  - campo: idSolicitud
+                    mensaje: debe tener formato UUID
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '404':
+          $ref: '#/components/responses/SolicitudNoEncontrada'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+    patch:
+      tags: [Solicitudes]
+      operationId: cambiarEstadoSolicitud
+      summary: Cambiar el estado de una solicitud (HU-05, HU-03)
+      description: |
+        Rol: coordinador de titulación. Solo cambia el estado; el resto de la solicitud no se toca.
+        No deja pasar a `LISTA_PARA_PREDEFENSA` si la solicitud no tiene reporte de similitud
+        (HU-03): responde 409. Cada cambio publica el evento `EstadoCambiado`.
+      parameters:
+        - $ref: '#/components/parameters/IdSolicitud'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CambioEstado'
+            example:
+              estado: LISTA_PARA_PREDEFENSA
+              motivo: Informe y reporte de similitud completos.
+      responses:
+        '200':
+          description: Estado cambiado; se devuelve la solicitud actualizada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Solicitud'
+              example:
+                id: 3f6c2a8e-91d4-4b7a-a2c5-0e8d1f4b7c61
+                periodo: SPA-2026-2027
+                tituloTrabajo: Sistema web para el control de inventario del laboratorio de suelos de la UTEQ
+                carrera: Software
+                estudiante:
+                  id: 8b1e4d2a-5c7f-4e3b-9a60-2d4f8c1e7b95
+                  nombre: Andrea Paola Vera Macías
+                  correo: avera@uteq.edu.ec
+                estado: LISTA_PARA_PREDEFENSA
+                tutor: Ing. Carlos Alberto Mora Zambrano, M.Sc.
+                documentosEntregados: 1
+                fechaPredefensa: null
+                creadaEn: '2026-11-30T09:15:42-05:00'
+                actualizadaEn: '2026-12-03T11:02:18-05:00'
+        '400':
+          description: El identificador o los datos del cambio de estado no son válidos.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+              example:
+                type: https://presustentaciones.uteq.edu.ec/problemas/datos-invalidos
+                title: Datos inválidos
+                status: 400
+                detail: El estado indicado no es válido.
+                instance: /api/v1/solicitudes/3f6c2a8e-91d4-4b7a-a2c5-0e8d1f4b7c61
+                errores:
+                  - campo: estado
+                    mensaje: debe corresponder a un estado permitido
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          description: El usuario autenticado no tiene permiso para cambiar el estado de la solicitud.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+              example:
+                type: https://presustentaciones.uteq.edu.ec/problemas/sin-permiso
+                title: Sin permiso
+                status: 403
+                detail: Esta operación requiere el rol de coordinador de titulación.
+                instance: /api/v1/solicitudes/3f6c2a8e-91d4-4b7a-a2c5-0e8d1f4b7c61
+        '404':
+          $ref: '#/components/responses/SolicitudNoEncontrada'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
 components:
   securitySchemes:
     bearerAuth:
@@ -329,3 +631,103 @@ components:
           format: int32
           minimum: 0
           example: 1
+    SolicitudNueva:
+      type: object
+      required: [periodo, tituloTrabajo]
+      properties:
+        periodo:
+          type: string
+          pattern: '^[A-Z]{3}-[0-9]{4}-[0-9]{4}$'
+          example: SPA-2026-2027
+        tituloTrabajo:
+          type: string
+          minLength: 10
+          maxLength: 300
+          example: Sistema web para el control de inventario del laboratorio de suelos de la UTEQ
+        carrera:
+          type: string
+          maxLength: 120
+          example: Software
+    Estudiante:
+      type: object
+      required: [id, nombre, correo]
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: 8b1e4d2a-5c7f-4e3b-9a60-2d4f8c1e7b95
+        nombre:
+          type: string
+          example: Andrea Paola Vera Macías
+        correo:
+          type: string
+          format: email
+          example: avera@uteq.edu.ec
+    Solicitud:
+      type: object
+      required: [id, periodo, tituloTrabajo, estudiante, estado, documentosEntregados, creadaEn, actualizadaEn]
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+          example: 3f6c2a8e-91d4-4b7a-a2c5-0e8d1f4b7c61
+        periodo:
+          type: string
+          pattern: '^[A-Z]{3}-[0-9]{4}-[0-9]{4}$'
+          example: SPA-2026-2027
+        tituloTrabajo:
+          type: string
+          example: Sistema web para el control de inventario del laboratorio de suelos de la UTEQ
+        carrera:
+          type: string
+          example: Software
+        estudiante:
+          $ref: '#/components/schemas/Estudiante'
+        estado:
+          $ref: '#/components/schemas/EstadoSolicitud'
+        tutor:
+          type: string
+          nullable: true
+          description: Copia del tutor asignado en Cronograma; null mientras no se asigne.
+          example: Ing. Carlos Alberto Mora Zambrano, M.Sc.
+        documentosEntregados:
+          type: integer
+          format: int32
+          minimum: 0
+          example: 1
+        fechaPredefensa:
+          type: string
+          format: date
+          nullable: true
+          description: Copia de la fecha asignada en Cronograma (evento FechaAsignada).
+          example: '2026-12-14'
+        creadaEn:
+          type: string
+          format: date-time
+          example: '2026-11-30T09:15:42-05:00'
+        actualizadaEn:
+          type: string
+          format: date-time
+          example: '2026-12-01T16:40:03-05:00'
+    CambioEstado:
+      type: object
+      required: [estado]
+      properties:
+        estado:
+          $ref: '#/components/schemas/EstadoSolicitud'
+        motivo:
+          type: string
+          maxLength: 500
+          description: Por qué se cambia el estado; queda en el historial.
+          example: Informe y reporte de similitud completos.
+    PaginaSolicitudes:
+      type: object
+      required: [contenido, pagina]
+      properties:
+        contenido:
+          type: array
+          items:
+            $ref: '#/components/schemas/Solicitud'
+        pagina:
+          $ref: '#/components/schemas/InfoPagina'
