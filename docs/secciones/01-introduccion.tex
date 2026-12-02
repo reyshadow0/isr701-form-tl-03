@@ -1,0 +1,10 @@
+\section{Contrato del microservicio principal}
+\label{sec:introduccion}
+
+Documentamos el API REST de \textbf{Solicitudes y documentos}, el microservicio principal del C4 de nivel~3 que hicimos en FORM-TL-02~\cite{FORMTL02_CLQR} para el Sistema de gestión de pre-sustentaciones~\cite{PFC_E1}. Es el que lleva el expediente del estudiante (solicitud, estado, versiones del informe y reporte de URKUND) y el que atiende más historias de usuario. El contrato está escrito en OpenAPI~3.0.3~\cite{OpenAPI303} y se validó sin errores en Swagger Editor. En el repositorio están:
+\begin{itemize}
+  \item \texttt{docs/api/openapi.yaml}: el contrato, con 8 operaciones sobre 6 rutas;
+  \item \texttt{docs/api/FORM-TL-03.postman\_collection.json} y \texttt{FORM-TL-03-local.postman\_environment.json}: Postman;
+  \item \texttt{evidencias/validacion/}: la captura de la validación, con la fecha y la hora del sistema a la vista.
+\end{itemize}
+Un cambio frente a FORM-TL-02: allí el gateway exponía las rutas con el prefijo \texttt{/api}; aquí llevan la versión, \texttt{/api/v1}, para poder publicar una \texttt{v2} sin romper a los clientes que ya existan.

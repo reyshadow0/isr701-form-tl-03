@@ -1,0 +1,73 @@
+\documentclass[10pt,a4paper]{article}
+
+% Datos de la actividad
+\newcommand{\codigoactividad}{FORM-TL-03}
+\newcommand{\nombreactividad}{Diseño y documentación del API REST con OpenAPI}
+\newcommand{\repositorio}{https://github.com/reyshadow0/isr701-form-tl-03}
+\newcommand{\fechaentrega}{6 de diciembre de 2026}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,hmargin=1.8cm,vmargin=1.4cm]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{xcolor}
+\usepackage{csquotes}
+\usepackage{enumitem}
+\usepackage[backend=biber,style=ieee]{biblatex}
+\addbibresource{referencias.bib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+% El documento debe ocupar de 1 a 2 páginas: títulos y listas compactos
+\usepackage[compact,small]{titlesec}
+\setlist{nosep,leftmargin=*}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{0pt}
+
+% Permite cortar URL largas en la bibliografía (evita desbordes)
+\renewcommand*{\bibfont}{\footnotesize}
+\setlength{\bibitemsep}{0pt}
+\setcounter{biburlnumpenalty}{100}
+\setcounter{biburlucpenalty}{100}
+\setcounter{biburllcpenalty}{100}
+
+% Columnas de ancho fijo, con texto alineado a la izquierda
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% Marca visible para lo que falta completar; antes de entregar no debe quedar ninguna
+\newcommand{\pendiente}[1]{\textcolor{red}{\textbf{[Pendiente: #1]}}}
+
+% Si la sección de un integrante todavía no está en el repositorio, el documento compila igual
+\newcommand{\seccion}[3]{\IfFileExists{secciones/#1.tex}{\input{secciones/#1}}{\section{#2}\label{#3}\pendiente{falta subir \texttt{docs/secciones/#1.tex}}}}
+
+\hypersetup{pdftitle={\codigoactividad: \nombreactividad}}
+
+\begin{document}
+
+\begin{center}
+  {\small Universidad Técnica Estatal de Quevedo · Aplicaciones Distribuidas (ISR-701) · Séptimo nivel B · SPA 2026--2027\par}
+  \vspace{4pt}
+  {\large\bfseries \codigoactividad: \nombreactividad\par}
+  \vspace{3pt}
+  {\small Equipo CLQR: Castro Coello Mario Sebastián, Loor Suárez Steffanny del Rocío, Quintero Rico Luis David y Rivas Piloso Dayver Yahir\par}
+  {\small Docente: Gleiston Cicerón Guerrero Ulloa, PhD · \fechaentrega\par}
+  {\small Repositorio: \url{\repositorio}\par}
+\end{center}
+
+\seccion{01-introduccion}{Contrato del microservicio principal}{sec:introduccion}
+\seccion{02-recursos}{Nombres de recursos y verbos}{sec:recursos}
+\seccion{03-codigos-errores}{Códigos de estado y formato de error}{sec:codigos}
+\seccion{04-trazabilidad}{Endpoints e historias de usuario}{sec:trazabilidad}
+\seccion{05-aportes}{Aportes del equipo}{sec:aportes}
+\seccion{06-declaracion-ia}{Declaración de uso de inteligencia artificial}{sec:ia}
+
+\printbibliography[heading=bibintoc,title={Referencias}]
+
+\end{document}

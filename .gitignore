@@ -1,0 +1,22 @@
+# Archivos auxiliares de LaTeX (el PDF compilado SÍ se versiona)
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.synctex(busy)
+*.toc
+
+# Respaldos temporales de draw.io
+*.bkp
+.$*
+
+# Nunca subir los ZIP de reparto
+*.zip

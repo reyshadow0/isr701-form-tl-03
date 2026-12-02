@@ -1,0 +1,25 @@
+\section{Declaración de uso de inteligencia artificial}
+\label{sec:ia}
+
+\begingroup
+\footnotesize
+\begin{xltabular}{\textwidth}{@{}P{1.9cm} P{2.3cm} Y Y@{}}
+  \caption{Herramientas de inteligencia artificial usadas.}
+  \label{tab:ia} \\
+  \toprule
+  \textbf{Herramienta} & \textbf{Versión} & \textbf{Para qué se usó} & \textbf{Cómo se verificó} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{Herramienta} & \textbf{Versión} & \textbf{Para qué se usó} & \textbf{Cómo se verificó} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endlastfoot
+  Claude Code (Anthropic) & Claude Opus~5.5 (\texttt{claude-\allowbreak opus-\allowbreak 5-5}) &
+  Mario lo usó para hacer el taller. Redactó el contrato OpenAPI completo, generó la colección y el entorno de Postman a partir del contrato, redactó todas las secciones de este documento, armó el documento y lo compiló, obtuvo las referencias de doi.org y preparó el reparto y las instrucciones de cada integrante. Cada integrante recibió su parte para revisarla, cambiarla y subirla desde su cuenta. &
+  Claude validó el contrato con \texttt{openapi-spec-validator}, comprobó que cada ejemplo cumple su esquema y que la colección cumple el formato v2.1 de Postman, contrastó las HU con la entrega~1 del PFC y las rutas con el C4 de FORM-TL-02, y comprobó las RFC con \texttt{verificar-referencias.ps1} contra doi.org. Mario validó el contrato final en Swagger Editor (captura en \texttt{evidencias/validacion/}), revisó el PDF y lo compiló desde un clon limpio. \\
+\end{xltabular}
+\endgroup
+
+\pendiente{al cierre, agregar cómo revisó su parte cada integrante, o escribir que ningún otro integrante informó haber usado otra herramienta de IA}
