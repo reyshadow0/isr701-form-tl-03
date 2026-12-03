@@ -24,7 +24,8 @@ Incluye la colección de Postman, la captura de la validación en Swagger Editor
 | `docs/api/openapi.yaml` | Contrato OpenAPI 3.0.3 (8 operaciones, JWT Bearer, un solo formato de error RFC 9457) |
 | `docs/api/FORM-TL-03.postman_collection.json` | Colección de Postman (v2.1) con las 8 solicitudes y los ejemplos del contrato |
 | `docs/api/FORM-TL-03-local.postman_environment.json` | Entorno de Postman con `baseUrl` y `token` (vacío) |
-| `evidencias/validacion/` | Captura de la validación en Swagger Editor, con la fecha y la hora del sistema |
+| `evidencias/validacion/swagger-editor-validacion.png` | Validación del contrato final en Swagger Editor, con la fecha y la hora del sistema (la PC muestra mes/día/año: 12/3/2026 es 3 de diciembre) |
+| `evidencias/validacion/validacion-solicitudes-steffanny.png` | Validación de los endpoints de `/solicitudes`, del 2 de diciembre |
 | `docs/main.tex` | Archivo principal del documento |
 | `docs/secciones/` | Una sección del documento por archivo |
 | `docs/referencias.bib` | Referencias (BibLaTeX, estilo IEEE) |
