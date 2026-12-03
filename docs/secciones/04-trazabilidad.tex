@@ -1,0 +1,32 @@
+\section{Endpoints e historias de usuario}
+\label{sec:trazabilidad}
+
+En el PFC los requisitos funcionales están escritos como historias de usuario (HU-01 a HU-12)~\cite{PFC_E1}, así que la tabla~\ref{tab:endpoints} relaciona cada endpoint con su HU. Las rutas van precedidas de \texttt{/api/v1}. HU-06, HU-08, HU-09 y HU-11 no aparecen porque las atienden Cronograma, Evaluación y actas y Notificaciones~\cite{FORMTL02_CLQR}.
+
+\begingroup
+\footnotesize
+\begin{xltabular}{\textwidth}{@{}P{1.2cm} P{7.1cm} Y P{1.8cm}@{}}
+  \caption{Endpoints del contrato y la historia de usuario que atiende cada uno.}
+  \label{tab:endpoints} \\
+  \toprule
+  \textbf{Método} & \textbf{Ruta} & \textbf{Qué hace} & \textbf{HU} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{Método} & \textbf{Ruta} & \textbf{Qué hace} & \textbf{HU} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endlastfoot
+  POST  & \texttt{/solicitudes} & Registra la solicitud del estudiante autenticado & HU-01 \\
+  GET   & \texttt{/solicitudes?periodo=\&estado=\&pagina=\&tamano=} & Lista paginada con filtros; el estudiante solo ve las suyas & HU-05, HU-04 \\
+  GET   & \texttt{/solicitudes/\{idSolicitud\}} & Estado y datos de una solicitud & HU-04 \\
+  PATCH & \texttt{/solicitudes/\{idSolicitud\}} & Cambia el estado; no deja marcarla lista sin reporte de similitud & HU-05, HU-03 \\
+  POST  & \texttt{/solicitudes/\{idSolicitud\}/documentos} & Sube el informe o una corrección en PDF (hasta 20~MB) & HU-02, HU-10 \\
+  GET   & \texttt{/solicitudes/\{idSolicitud\}/documentos/\{version\}} & Descarga una versión del informe & HU-07 \\
+  POST  & \texttt{/solicitudes/\{idSolicitud\}/reportes-similitud} & Adjunta el reporte de URKUND y avisa si pasa del 20\,\% & HU-03 \\
+  GET   & \texttt{/reportes?periodo=} & Cantidad de solicitudes por estado en el periodo & HU-12 \\
+\end{xltabular}
+\endgroup
+
+\textbf{Colección de Postman.} Tiene las 8 solicitudes, agrupadas por etiqueta como en el contrato, y cada una guarda como ejemplo las respuestas del contrato con los mismos datos. Las URL usan \texttt{\{\{baseUrl\}\}} y la autorización Bearer usa \texttt{\{\{token\}\}}, que se definen en el entorno \texttt{FORM-TL-03 local}. El token se dejó vacío en el repositorio para no publicar credenciales.
