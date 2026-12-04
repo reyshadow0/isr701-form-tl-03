@@ -17,9 +17,13 @@
   \bottomrule
   \endlastfoot
   Claude Code (Anthropic) & Claude Opus~5.5 (\texttt{claude-\allowbreak opus-\allowbreak 5-5}) &
-  Mario lo usó para hacer el taller. Redactó el contrato OpenAPI completo, generó la colección y el entorno de Postman a partir del contrato, redactó todas las secciones de este documento, armó el documento y lo compiló, obtuvo las referencias de doi.org y preparó el reparto y las instrucciones de cada integrante. Cada integrante recibió su parte para revisarla, cambiarla y subirla desde su cuenta. &
-  Claude validó el contrato con \texttt{openapi-spec-validator}, comprobó que cada ejemplo cumple su esquema y que la colección cumple el formato v2.1 de Postman, contrastó las HU con la entrega~1 del PFC y las rutas con el C4 de FORM-TL-02, y comprobó las RFC con \texttt{verificar-referencias.ps1} contra doi.org. Mario validó el contrato final en Swagger Editor (captura en \texttt{evidencias/validacion/}), revisó el PDF y lo compiló desde un clon limpio. \\
+  Claude validó el contrato con \texttt{openapi-spec-validator}, comprobó que cada ejemplo cumple su esquema y que la colección cumple el formato v2.1 de Postman, contrastó las HU con la entrega~1 del PFC y las rutas con el C4 de FORM-TL-02, y comprobó las RFC con \texttt{verificar-referencias.ps1} contra doi.org. Mario validó el contrato final en Swagger Editor (captura en \texttt{evidencias/validacion/}) y revisó y realizo el PDF. \\
+  \addlinespace
+  ChatGPT (OpenAI) & GPT-6.2, versión web &
+  Steffanny lo usó como apoyo para revisar los cuatro endpoints de solicitudes e identificar inconsistencias en las respuestas de error, que después corrigió. &
+  Steffanny contrastó las sugerencias con la lógica del sistema, aplicó los cambios a mano y comprobó en Swagger Editor que no hubiera errores (captura). \\
 \end{xltabular}
 \endgroup
 
-\pendiente{al cierre, agregar cómo revisó su parte cada integrante, o escribir que ningún otro integrante informó haber usado otra herramienta de IA}
+Ejemplo de prompt de Steffanny: \enquote{Ayúdame a revisar los cuatro endpoints de solicitudes del contrato OpenAPI e identificar posibles inconsistencias en las respuestas de error. Indícame qué aspectos debo corregir y por qué, teniendo en cuenta la lógica del sistema y los requisitos del taller}.
+

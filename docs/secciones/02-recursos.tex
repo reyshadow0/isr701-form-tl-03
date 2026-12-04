@@ -16,7 +16,7 @@
   Respecto a FORM-TL-02 se reemplazó la ruta
   \texttt{/urkund} por \texttt{/reportes-similitud}
   para representar una colección de reportes.
-  Las versiones del informe se están como
+  Las versiones del informe se identifican como
   \texttt{/documentos/\{version\}} con el objetivo de conservar su
   historial según HU-10 \cite{PFC_E1,FORMTL02_CLQR}.
 
@@ -56,7 +56,7 @@
   correspondientes.
 
   \item \textbf{Idempotencia.} La cabecera
-  \texttt{Idempotency-Key} este es para reconocer una petición
+  \texttt{Idempotency-Key} es para reconocer una petición
   de creación repetida, si el cliente reenvía la misma
   petición con la misma clave se devuelve el recurso
   existente con código 200, evitando duplicados.
