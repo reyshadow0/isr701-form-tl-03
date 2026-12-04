@@ -1,0 +1,66 @@
+\section{Nombres de recursos y verbos}
+\label{sec:recursos}
+
+\begin{itemize}
+  \item \textbf{Nombres de los recursos.} Se utilizaron
+  sustantivos en plural, como \texttt{/solicitudes} y
+  \texttt{/reportes} evitando incluir acciones en las rutas.
+  Por ejemplo para registrar una solicitud se utiliza
+  \texttt{POST /solicitudes} en lugar de
+  \texttt{/crearSolicitud}.
+
+  \item \textbf{Organización de subrecursos.} Los documentos
+  y reportes de similitud pertenecen a una solicitud por
+  lo que se encuentran bajo
+  \texttt{/solicitudes/\{idSolicitud\}}.
+  Respecto a FORM-TL-02 se reemplazó la ruta
+  \texttt{/urkund} por \texttt{/reportes-similitud}
+  para representar una colección de reportes.
+  Las versiones del informe se están como
+  \texttt{/documentos/\{version\}} con el objetivo de conservar su
+  historial según HU-10 \cite{PFC_E1,FORMTL02_CLQR}.
+
+  \item \textbf{Métodos HTTP.} Se utiliza \texttt{GET}
+  para consultar información, \texttt{POST} para crear
+  recursos y \texttt{PATCH} para modificar únicamente
+  el estado de una solicitud, de acuerdo con la semántica HTTP
+  \cite{Fielding2022,Dusseault2010}.
+  Se eligió \texttt{PATCH} en lugar de \texttt{PUT} porque únicamente se modifica el estado
+  de la solicitud, no es necesario reemplazar toda la representación
+  de la solicitud \cite{Dusseault2010}. No se incluye
+  \texttt{DELETE} debido a la necesidad de conservar
+  el historial del expediente.
+
+  \item \textbf{Versionado.} Se estableció el prefijo
+  \texttt{/api/v1} para poder identificar la primera versión
+  de la API y facilitar futuros cambios sin afectar
+  directamente a los clientes de esta versión. El contrato
+  se documenta mediante OpenAPI 3.0.3 \cite{OpenAPI303}.
+
+  \item \textbf{Paginación y filtros.} El listado de
+  solicitudes permite filtrar por \texttt{periodo} y
+  \texttt{estado}. Los parámetros \texttt{pagina}
+  y \texttt{tamano} son para controlar la cantidad
+  de registros devueltos con un máximo de 50 por página.
+  Esto permite reducir la cantidad de datos transferidos
+  y evitar devolver todas las solicitudes en una sola
+  respuesta.
+
+  \item \textbf{Acceso por identificador.} Las operaciones
+  de consulta y cambio de estado utilizan un UUID para
+  identificar cada solicitud, lo cual dificulta la enumeración
+  de recursos mediante identificadores consecutivos.
+  Además, los UUID permiten generar identificadores sin
+  depender de un contador centralizado \cite{Davis2024}.
+  El acceso se controla mediante el JWT y los permisos
+  correspondientes.
+
+  \item \textbf{Idempotencia.} La cabecera
+  \texttt{Idempotency-Key} este es para reconocer una petición
+  de creación repetida, si el cliente reenvía la misma
+  petición con la misma clave se devuelve el recurso
+  existente con código 200, evitando duplicados.
+  Esto es importante ante fallos de comunicación, ya que
+  \texttt{POST} no es idempotente por definición
+  \cite{Fielding2022}.
+\end{itemize}
